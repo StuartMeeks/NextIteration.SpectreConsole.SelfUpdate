@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **README recommends `UseAssemblyInformationalVersion()` for `--version`.** Spectre.Console.Cli
+  already provides `--version`. Enabling it this way reads the same assembly attribute
+  the update check reads, so the version it prints is the one `update` compares against.
+  A hard-coded `SetApplicationVersion` string can drift from it. No code changes.
+
 ---
 
 ## [1.2.0] — 2026-10-20
