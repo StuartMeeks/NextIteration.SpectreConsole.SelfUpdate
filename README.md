@@ -58,6 +58,7 @@ var app = new CommandApp(new YourTypeRegistrar(sp));
 app.Configure(c =>
 {
     c.SetApplicationName("myapp");
+    c.UseAssemblyInformationalVersion();   // adds `myapp --version`
     c.AddUpdateCommand();          // adds `myapp update`
 });
 var exit = app.Run(args);
@@ -67,6 +68,19 @@ return exit;
 ```
 
 A complete demo (including a small `ServiceProviderTypeRegistrar` you can copy verbatim) lives in [`demo/`](demo/NextIteration.SpectreConsole.SelfUpdate.Demo/Program.cs).
+
+### `--version`
+
+This library does not add a `--version` option, because Spectre.Console.Cli already
+has one. Turn it on with `UseAssemblyInformationalVersion()`, as in the quick start.
+It reads the entry assembly's `AssemblyInformationalVersionAttribute`, and so does
+`update` when it decides whether a release is newer. With it, `myapp --version` reports
+the version that `update` and `update check` compare against. The update check drops the
+`+<commit>` suffix before comparing; `--version` prints the full string.
+
+Avoid `SetApplicationVersion("1.2.3")` with a hand-written string. Nothing keeps it in
+step with the assembly version, so `--version` can show one version while `update`
+compares against another.
 
 ---
 
